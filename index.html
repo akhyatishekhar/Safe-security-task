@@ -1,488 +1,525 @@
-import React, { useState } from 'react';
-import { 
-  LayoutGrid, 
-  Search,
-  Check,
-  MousePointer2,
-  Layers,
-  Scale,
-  BrainCircuit,
-  ArrowRight,
-  Settings,
-  Columns,
-  ArrowDown,
-  Lightbulb,
-  PenTool,
-  Users,
-  Eye,
-  Zap,
-  LayoutTemplate,
-  ScanSearch,
-  Timer,
-  Sparkles,
-  MessageCircle,
-  Wand2
-} from 'lucide-react';
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Process Followed - Khyati's Design Task</title>
+    
+    <!-- React & ReactDOM -->
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+    
+    <!-- Babel for JSX -->
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <style>
+        /* Custom scrollbar for cleaner look */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+        html {
+            scroll-behavior: smooth;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 selection:bg-indigo-100 font-sans antialiased">
+    <div id="root"></div>
 
-// --- COMPONENTS ---
+    <script type="text/babel">
+        const { useState, useEffect } = React;
+        
+        // Lucide Icons wrapper component since we can't import directly in standalone
+        const Icon = ({ name, size = 24, className = "" }) => {
+            useEffect(() => {
+                lucide.createIcons();
+            }, [name]);
+            return <i data-lucide={name} width={size} height={size} className={className}></i>;
+        };
 
-const SectionHeader = ({ step, title, subtitle }) => (
-  <div className="mb-8 text-center max-w-2xl mx-auto">
-    <div className="inline-block px-3 py-1 mb-3 text-[10px] font-bold tracking-widest text-indigo-500 uppercase bg-indigo-50 rounded-full border border-indigo-100">
-      DECISION {step}
-    </div>
-    <h2 className="text-3xl font-extrabold text-slate-900 mb-2">{title}</h2>
-    <p className="text-sm text-slate-500">{subtitle}</p>
-  </div>
-);
+        // --- COMPONENTS ---
 
-// --- MAIN APP ---
-
-export default function App() {
-  const [activeSection, setActiveSection] = useState('intro');
-
-  const scrollTo = (id) => {
-    const element = document.getElementById(id);
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth' });
-      setActiveSection(id);
-    }
-  };
-
-  return (
-    <div className="min-h-screen bg-slate-50 font-sans text-slate-800 selection:bg-indigo-100">
-      
-      {/* Navigation */}
-      <nav className="fixed top-0 w-full bg-white/90 backdrop-blur-md border-b border-slate-200 z-50">
-        <div className="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
-          <div className="flex items-center gap-2 font-bold text-indigo-600 text-lg">
-            <LayoutGrid size={20} />
-            <span>Process Followed</span>
-          </div>
-          <div className="hidden md:flex gap-4 text-[10px] font-bold text-slate-500 uppercase tracking-widest">
-            <button onClick={() => scrollTo('process')} className="hover:text-indigo-600 transition-colors">Process</button>
-            <button onClick={() => scrollTo('context')} className="hover:text-indigo-600 transition-colors">Scope</button>
-            <button onClick={() => scrollTo('search')} className="hover:text-indigo-600 transition-colors">Search</button>
-            <button onClick={() => scrollTo('filters')} className="hover:text-indigo-600 transition-colors">Filters</button>
-            <button onClick={() => scrollTo('layout')} className="hover:text-indigo-600 transition-colors">Layout</button>
-            <button onClick={() => scrollTo('why-it-works')} className="hover:text-indigo-600 transition-colors">Why</button>
-            <button onClick={() => scrollTo('future')} className="hover:text-indigo-600 transition-colors text-indigo-600">Future</button>
-          </div>
-        </div>
-      </nav>
-
-      <main className="pt-32 pb-20">
-
-        {/* HERO SECTION */}
-        <section id="intro" className="px-6 max-w-4xl mx-auto text-center mb-24">
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-slate-900 text-white text-[10px] font-bold mb-6 shadow-xl uppercase tracking-widest border border-slate-700">
-             The "Invisible" UX
-          </div>
-          <h1 className="text-5xl md:text-7xl font-extrabold text-slate-900 leading-tight mb-6 tracking-tight">
-            5 Decisions That <br/> <span className="text-transparent bg-clip-text bg-gradient-to-r from-indigo-600 to-violet-600">Saved The Dashboard</span>
-          </h1>
-          <p className="text-lg text-slate-500 max-w-xl mx-auto leading-relaxed font-light">
-            My PDF shows the solution. This story reveals the <em>struggle</em> between "Enterprise Density" and "Consumer Simplicity."
-          </p>
-        </section>
-
-        {/* BRIEF PROCESS SECTION */}
-        <section id="process" className="max-w-5xl mx-auto px-6 mb-32">
-          <div className="bg-slate-900 rounded-3xl p-10 text-white shadow-2xl relative overflow-hidden">
-             {/* Background Decoration */}
-             <div className="absolute top-0 right-0 w-64 h-64 bg-indigo-600 rounded-full mix-blend-multiply filter blur-3xl opacity-20 -translate-y-1/2 translate-x-1/2"></div>
-             
-             <div className="relative z-10 text-center mb-10">
-                <h2 className="text-2xl font-bold mb-2">The Approach</h2>
-                <p className="text-slate-400 text-sm">Three phases before opening Figma.</p>
-             </div>
-
-             <div className="grid md:grid-cols-3 gap-6 relative z-10">
-                {/* Step 1 */}
-                <div className="bg-slate-800/50 p-6 rounded-2xl border border-slate-700 backdrop-blur-sm hover:bg-slate-800 transition-colors text-center">
-                   <div className="w-10 h-10 bg-indigo-500/20 rounded-full flex items-center justify-center text-indigo-400 mb-3 mx-auto">
-                      <Lightbulb size={20} />
-                   </div>
-                   <h3 className="text-base font-bold mb-1 text-white">1. Analyze Context</h3>
-                   <p className="text-xs text-slate-400 leading-relaxed">
-                      This isn't a personal list. It's a shared, high-traffic workspace.
-                   </p>
+        const SectionHeader = ({ step, title, subtitle }) => (
+            <div className="mb-8 text-center max-w-2xl mx-auto">
+                <div className="inline-block px-3 py-1 mb-3 text-[10px] font-bold tracking-widest text-indigo-500 uppercase bg-indigo-50 rounded-full border border-indigo-100">
+                    DECISION {step}
                 </div>
-
-                {/* Step 2 */}
-                <div className="bg-slate-800/50 p-6 rounded-2xl border border-slate-700 backdrop-blur-sm hover:bg-slate-800 transition-colors text-center">
-                   <div className="w-10 h-10 bg-pink-500/20 rounded-full flex items-center justify-center text-pink-400 mb-3 mx-auto">
-                      <Users size={20} />
-                   </div>
-                   <h3 className="text-base font-bold mb-1 text-white">2. Map Mental Models</h3>
-                   <p className="text-xs text-slate-400 leading-relaxed">
-                      Flow: <em>Find project → Check status → Fix blocker.</em>
-                   </p>
-                </div>
-
-                {/* Step 3 */}
-                <div className="bg-slate-800/50 p-6 rounded-2xl border border-slate-700 backdrop-blur-sm hover:bg-slate-800 transition-colors text-center">
-                   <div className="w-10 h-10 bg-emerald-500/20 rounded-full flex items-center justify-center text-emerald-400 mb-3 mx-auto">
-                      <PenTool size={20} />
-                   </div>
-                   <h3 className="text-base font-bold mb-1 text-white">3. Design for Density</h3>
-                   <p className="text-xs text-slate-400 leading-relaxed">
-                      Max info, min clutter. Every pixel earns its keep.
-                   </p>
-                </div>
-             </div>
-          </div>
-        </section>
-
-        {/* DECISION 1: CONTEXT & ASSUMPTIONS */}
-        <section id="context" className="max-w-5xl mx-auto px-6 mb-32">
-          <SectionHeader 
-            step="01"
-            title="Design for the 'Super User'" 
-            subtitle="I assumed this wasn't a simple personal to-do list."
-          />
-
-          <div className="bg-white rounded-3xl shadow-xl border border-slate-200 overflow-hidden grid md:grid-cols-2">
-               {/* Visual */}
-               <div className="bg-slate-50 border-r border-slate-100 relative flex items-center justify-center p-12 min-h-[300px]">
-                  <div className="flex flex-col items-center transform scale-110">
-                      <div className="px-3 py-1 bg-slate-800 text-white rounded-full text-[10px] font-bold shadow-lg mb-6 z-10 uppercase tracking-wide">
-                        Manager View
-                      </div>
-                      <div className="relative">
-                          {/* Tree Lines */}
-                          <div className="absolute left-1/2 -top-6 w-px h-6 bg-slate-300 -translate-x-1/2"></div>
-                          <div className="absolute left-1/2 -top-6 w-24 h-px bg-slate-300 -translate-x-1/2"></div>
-                          <div className="absolute left-0 -top-6 w-px h-6 bg-slate-300"></div>
-                          <div className="absolute right-0 -top-6 w-px h-6 bg-slate-300"></div>
-                          
-                          <div className="flex gap-3">
-                             <div className="w-12 h-16 bg-white border border-slate-200 rounded p-1 flex flex-col gap-1 shadow-sm opacity-50">
-                                <div className="w-full h-1 bg-slate-50 mb-0.5"></div><div className="w-6 h-1 bg-blue-100"></div>
-                             </div>
-                             <div className="w-12 h-16 bg-white border-2 border-indigo-500 rounded p-1 flex flex-col gap-1 shadow-md relative scale-110 z-10">
-                                <div className="absolute -top-1 -right-1 w-2 h-2 bg-indigo-600 rounded-full border-2 border-white"></div>
-                                <div className="w-6 h-6 rounded bg-indigo-100 mb-0.5 flex items-center justify-center text-[6px] text-indigo-700 font-bold">ALL</div>
-                                <div className="w-full h-1 bg-slate-100"></div>
-                             </div>
-                             <div className="w-12 h-16 bg-white border border-slate-200 rounded p-1 flex flex-col gap-1 shadow-sm opacity-50">
-                                <div className="w-full h-1 bg-slate-50 mb-0.5"></div><div className="w-6 h-1 bg-pink-100"></div>
-                             </div>
-                          </div>
-                      </div>
-                  </div>
-               </div>
-               
-               {/* Narrative */}
-               <div className="p-10 flex flex-col justify-center">
-                 <div className="flex items-center gap-2 mb-2 text-indigo-600 text-[10px] font-bold uppercase tracking-wide">
-                    <Layers size={14} /> The Constraint
-                 </div>
-                 <h3 className="text-xl font-bold text-slate-900 mb-2">Scalability First</h3>
-                 <p className="text-slate-500 text-sm leading-relaxed">
-                   Multiple owners. Multiple departments. This is an <strong>Organizational Dashboard</strong>.
-                 </p>
-                 <div className="mt-4 p-3 bg-indigo-50 rounded-lg text-xs text-indigo-800 font-medium">
-                    It's easier to scale a complex UI down than to break a simple one later.
-                 </div>
-               </div>
+                <h2 className="text-3xl font-extrabold text-slate-900 mb-2">{title}</h2>
+                <p className="text-sm text-slate-500">{subtitle}</p>
             </div>
-        </section>
+        );
 
-        {/* DECISION 2: SEARCH STRATEGY */}
-        <section id="search" className="max-w-5xl mx-auto px-6 mb-32">
-          <SectionHeader 
-            step="02"
-            title="Killing the 'Omnibar'" 
-            subtitle="Why I rejected Global Search for this view."
-          />
+        // --- MAIN APP ---
 
-          <div className="bg-white rounded-3xl shadow-xl border border-slate-200 overflow-hidden grid md:grid-cols-2">
-              
-              {/* Narrative */}
-              <div className="p-10 flex flex-col justify-center order-2 md:order-1">
-                <div className="flex items-center gap-2 mb-2 text-indigo-600 text-[10px] font-bold uppercase tracking-wide">
-                   <MousePointer2 size={14} /> Interaction Model
-                </div>
-                <h3 className="text-xl font-bold text-slate-900 mb-2">Context &gt; Consistency</h3>
-                <p className="text-slate-500 text-sm leading-relaxed mb-4">
-                  Searching "Risk" shouldn't return a Wiki page when you need a Project.
-                </p>
-                <div className="flex items-center gap-2 text-sm font-bold text-slate-700">
-                    <Check size={16} className="text-green-500"/> Scoped Search = Less Noise
-                </div>
-              </div>
+        function App() {
+            const scrollTo = (id) => {
+                const element = document.getElementById(id);
+                if (element) {
+                    element.scrollIntoView({ behavior: 'smooth' });
+                }
+            };
 
-              {/* Visual */}
-              <div className="bg-slate-50 border-l border-slate-100 relative flex items-center justify-center p-12 order-1 md:order-2 min-h-[300px]">
-                <div className="flex flex-col gap-6 w-full max-w-xs">
-                    {/* Bad UI */}
-                    <div className="flex items-center gap-4 opacity-40 grayscale blur-[0.5px]">
-                        <div className="w-full bg-white p-2 rounded border border-slate-300 flex justify-between">
-                            <div className="text-[10px] text-slate-400">Search all...</div>
-                        </div>
-                        <div className="text-[10px] font-bold text-slate-400">NOISE</div>
+            // Re-run icons after render
+            useEffect(() => {
+                lucide.createIcons();
+            });
+
+            return (
+                <div className="min-h-screen">
+                
+                {/* Navigation */}
+                <nav className="fixed top-0 w-full bg-white/90 backdrop-blur-md border-b border-slate-200 z-50">
+                    <div className="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
+                    <div className="flex items-center gap-2 font-bold text-indigo-600 text-lg">
+                        <Icon name="layout-grid" size={20} />
+                        <span>Process Followed</span>
                     </div>
+                    <div className="hidden md:flex gap-4 text-[10px] font-bold text-slate-500 uppercase tracking-widest items-center">
+                        <button onClick={() => scrollTo('process')} className="hover:text-indigo-600 transition-colors">Process</button>
+                        <button onClick={() => scrollTo('context')} className="hover:text-indigo-600 transition-colors">Scope</button>
+                        <button onClick={() => scrollTo('search')} className="hover:text-indigo-600 transition-colors">Search</button>
+                        <button onClick={() => scrollTo('filters')} className="hover:text-indigo-600 transition-colors">Filters</button>
+                        <button onClick={() => scrollTo('layout')} className="hover:text-indigo-600 transition-colors">Layout</button>
+                        <button onClick={() => scrollTo('why-it-works')} className="hover:text-indigo-600 transition-colors">Why</button>
+                        <button onClick={() => scrollTo('future')} className="hover:text-indigo-600 transition-colors text-indigo-600">Future</button>
+                    </div>
+                    </div>
+                </nav>
 
-                    <ArrowRight className="text-slate-300 mx-auto rotate-90 md:rotate-0" />
+                <main className="pt-32 pb-20">
 
-                    {/* Good UI */}
-                     <div className="w-full bg-white p-4 rounded-xl border border-indigo-100 shadow-xl relative overflow-hidden">
-                        <div className="absolute top-0 left-0 w-1 h-full bg-indigo-500"></div>
-                        <div className="flex items-center gap-2 mb-2 text-indigo-600 font-bold text-xs">
-                            <LayoutGrid size={12}/> Projects
+                    {/* HERO SECTION */}
+                    <section id="intro" className="px-6 max-w-4xl mx-auto text-center mb-24">
+                    <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-slate-900 text-white text-[10px] font-bold mb-6 shadow-xl uppercase tracking-widest border border-slate-700">
+                        The "Invisible" UX
+                    </div>
+                    <h1 className="text-5xl md:text-7xl font-extrabold text-slate-900 leading-tight mb-6 tracking-tight">
+                        5 Decisions That <br/> <span className="text-transparent bg-clip-text bg-gradient-to-r from-indigo-600 to-violet-600">Saved The Dashboard</span>
+                    </h1>
+                    <p className="text-lg text-slate-500 max-w-xl mx-auto leading-relaxed font-light">
+                        My PDF shows the solution. This story reveals the <em>struggle</em> between "Enterprise Density" and "Consumer Simplicity."
+                    </p>
+                    </section>
+
+                    {/* BRIEF PROCESS SECTION */}
+                    <section id="process" className="max-w-5xl mx-auto px-6 mb-32">
+                    <div className="bg-slate-900 rounded-3xl p-10 text-white shadow-2xl relative overflow-hidden">
+                        {/* Background Decoration */}
+                        <div className="absolute top-0 right-0 w-64 h-64 bg-indigo-600 rounded-full mix-blend-multiply filter blur-3xl opacity-20 -translate-y-1/2 translate-x-1/2"></div>
+                        
+                        <div className="relative z-10 text-center mb-10">
+                            <h2 className="text-2xl font-bold mb-2">The Approach</h2>
+                            <p className="text-slate-400 text-sm">Three phases before opening Figma.</p>
                         </div>
-                        <div className="w-full bg-indigo-50 border border-indigo-200 rounded p-2 flex items-center text-xs text-indigo-700 font-medium">
-                            <Search size={12} className="mr-2"/> Find project...
+
+                        <div className="grid md:grid-cols-3 gap-6 relative z-10">
+                            {/* Step 1 */}
+                            <div className="bg-slate-800/50 p-6 rounded-2xl border border-slate-700 backdrop-blur-sm hover:bg-slate-800 transition-colors text-center group">
+                            <div className="w-10 h-10 bg-indigo-500/20 rounded-full flex items-center justify-center text-indigo-400 mb-3 mx-auto group-hover:scale-110 transition-transform">
+                                <Icon name="lightbulb" size={20} />
+                            </div>
+                            <h3 className="text-base font-bold mb-1 text-white">1. Analyze Context</h3>
+                            <p className="text-xs text-slate-400 leading-relaxed">
+                                This isn't a personal list. It's a shared, high-traffic workspace.
+                            </p>
+                            </div>
+
+                            {/* Step 2 */}
+                            <div className="bg-slate-800/50 p-6 rounded-2xl border border-slate-700 backdrop-blur-sm hover:bg-slate-800 transition-colors text-center group">
+                            <div className="w-10 h-10 bg-pink-500/20 rounded-full flex items-center justify-center text-pink-400 mb-3 mx-auto group-hover:scale-110 transition-transform">
+                                <Icon name="users" size={20} />
+                            </div>
+                            <h3 className="text-base font-bold mb-1 text-white">2. Map Mental Models</h3>
+                            <p className="text-xs text-slate-400 leading-relaxed">
+                                Flow: <em>Find project → Check status → Fix blocker.</em>
+                            </p>
+                            </div>
+
+                            {/* Step 3 */}
+                            <div className="bg-slate-800/50 p-6 rounded-2xl border border-slate-700 backdrop-blur-sm hover:bg-slate-800 transition-colors text-center group">
+                            <div className="w-10 h-10 bg-emerald-500/20 rounded-full flex items-center justify-center text-emerald-400 mb-3 mx-auto group-hover:scale-110 transition-transform">
+                                <Icon name="pen-tool" size={20} />
+                            </div>
+                            <h3 className="text-base font-bold mb-1 text-white">3. Design for Density</h3>
+                            <p className="text-xs text-slate-400 leading-relaxed">
+                                Max info, min clutter. Every pixel earns its keep.
+                            </p>
+                            </div>
                         </div>
                     </div>
-                </div>
-              </div>
-            </div>
-        </section>
+                    </section>
 
-        {/* DECISION 3: HICK'S LAW */}
-        <section id="filters" className="max-w-5xl mx-auto px-6 mb-32">
-          <SectionHeader 
-            step="03"
-            title="The 'Cognitive Firewall'" 
-            subtitle="Fighting analysis paralysis."
-          />
+                    {/* DECISION 1: CONTEXT & ASSUMPTIONS */}
+                    <section id="context" className="max-w-5xl mx-auto px-6 mb-32">
+                    <SectionHeader 
+                        step="01"
+                        title="Design for the 'Super User'" 
+                        subtitle="I assumed this wasn't a simple personal to-do list."
+                    />
 
-          <div className="bg-white rounded-3xl shadow-xl border border-slate-200 overflow-hidden grid md:grid-cols-2">
-               {/* Visual */}
-               <div className="bg-slate-50 border-r border-slate-100 relative flex items-center justify-center p-12 min-h-[300px]">
-                  <div className="w-full max-w-xs relative">
-                      <div className="absolute inset-0 bg-white/60 backdrop-blur-[2px] z-10 flex items-center justify-center">
-                         <div className="bg-white px-3 py-1.5 rounded-lg shadow-lg border border-indigo-100 text-[10px] font-bold text-indigo-600 uppercase tracking-wider">
-                            Hidden Complexity
-                         </div>
-                      </div>
-                      <div className="flex flex-wrap gap-2 justify-center opacity-40">
-                          {[1,2,3,4,5,6,7,8,9,10,11,12].map(i => (
-                              <div key={i} className="h-6 w-16 bg-slate-300 rounded"></div>
-                          ))}
-                      </div>
-                  </div>
-               </div>
-               
-               {/* Narrative */}
-               <div className="p-10 flex flex-col justify-center">
-                 <div className="flex items-center gap-2 mb-2 text-indigo-600 text-[10px] font-bold uppercase tracking-wide">
-                    <Scale size={14} /> Progressive Disclosure
-                 </div>
-                 <h3 className="text-xl font-bold text-slate-900 mb-2">The "Top 3" Rule</h3>
-                 <p className="text-slate-500 text-sm leading-relaxed mb-4">
-                   Show all 10 filters? User freezes.
-                 </p>
-                 <div className="text-sm text-slate-600">
-                    <strong>Solution:</strong> Expose only <em>Status, Priority, Owner</em>.
-                    <br/>
-                    Hide the rest in "Advanced Filter."
-                 </div>
-               </div>
-            </div>
-        </section>
+                    <div className="bg-white rounded-3xl shadow-xl border border-slate-200 overflow-hidden grid md:grid-cols-2">
+                        {/* Visual */}
+                        <div className="bg-slate-50 border-r border-slate-100 relative flex items-center justify-center p-12 min-h-[300px]">
+                            <div className="flex flex-col items-center transform scale-110">
+                                <div className="px-3 py-1 bg-slate-800 text-white rounded-full text-[10px] font-bold shadow-lg mb-6 z-10 uppercase tracking-wide">
+                                    Manager View
+                                </div>
+                                <div className="relative">
+                                    {/* Tree Lines */}
+                                    <div className="absolute left-1/2 -top-6 w-px h-6 bg-slate-300 -translate-x-1/2"></div>
+                                    <div className="absolute left-1/2 -top-6 w-24 h-px bg-slate-300 -translate-x-1/2"></div>
+                                    <div className="absolute left-0 -top-6 w-px h-6 bg-slate-300"></div>
+                                    <div className="absolute right-0 -top-6 w-px h-6 bg-slate-300"></div>
+                                    
+                                    <div className="flex gap-3">
+                                        <div className="w-12 h-16 bg-white border border-slate-200 rounded p-1 flex flex-col gap-1 shadow-sm opacity-50">
+                                            <div className="w-full h-1 bg-slate-50 mb-0.5"></div><div className="w-6 h-1 bg-blue-100"></div>
+                                        </div>
+                                        <div className="w-12 h-16 bg-white border-2 border-indigo-500 rounded p-1 flex flex-col gap-1 shadow-md relative scale-110 z-10">
+                                            <div className="absolute -top-1 -right-1 w-2 h-2 bg-indigo-600 rounded-full border-2 border-white"></div>
+                                            <div className="w-6 h-6 rounded bg-indigo-100 mb-0.5 flex items-center justify-center text-[6px] text-indigo-700 font-bold">ALL</div>
+                                            <div className="w-full h-1 bg-slate-100"></div>
+                                        </div>
+                                        <div className="w-12 h-16 bg-white border border-slate-200 rounded p-1 flex flex-col gap-1 shadow-sm opacity-50">
+                                            <div className="w-full h-1 bg-slate-50 mb-0.5"></div><div className="w-6 h-1 bg-pink-100"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        {/* Narrative */}
+                        <div className="p-10 flex flex-col justify-center">
+                            <div className="flex items-center gap-2 mb-2 text-indigo-600 text-[10px] font-bold uppercase tracking-wide">
+                                <Icon name="layers" size={14} /> The Constraint
+                            </div>
+                            <h3 className="text-xl font-bold text-slate-900 mb-2">Scalability First</h3>
+                            <p className="text-slate-500 text-sm leading-relaxed">
+                            Multiple owners. Multiple departments. This is an <strong>Organizational Dashboard</strong>.
+                            </p>
+                            <div className="mt-4 p-3 bg-indigo-50 rounded-lg text-xs text-indigo-800 font-medium border border-indigo-100">
+                                It's easier to scale a complex UI down than to break a simple one later.
+                            </div>
+                        </div>
+                        </div>
+                    </section>
 
-        {/* DECISION 4: LAYOUT & SCANABILITY */}
-        <section id="layout" className="max-w-5xl mx-auto px-6 mb-32">
-          <SectionHeader 
-            step="04"
-            title="Speed & Scanability" 
-            subtitle="Engineering the layout for the 2-second scan."
-          />
+                    {/* DECISION 2: SEARCH STRATEGY */}
+                    <section id="search" className="max-w-5xl mx-auto px-6 mb-32">
+                    <SectionHeader 
+                        step="02"
+                        title="Killing the 'Omnibar'" 
+                        subtitle="Why I rejected Global Search for this view."
+                    />
 
-          <div className="bg-white rounded-3xl shadow-xl border border-slate-200 overflow-hidden grid md:grid-cols-2">
-               {/* Visual */}
-               <div className="bg-slate-50 border-r border-slate-100 relative flex items-center justify-center p-12 min-h-[300px]">
-                  <div className="flex flex-col gap-4 w-full max-w-xs relative">
-                      {/* F-Pattern Visualization overlay */}
-                      <div className="absolute inset-0 pointer-events-none opacity-20">
-                         <div className="h-8 w-full bg-red-500 mb-2"></div>
-                         <div className="h-4 w-2/3 bg-red-500 mb-8"></div>
-                         <div className="h-4 w-1/2 bg-red-500"></div>
-                      </div>
+                    <div className="bg-white rounded-3xl shadow-xl border border-slate-200 overflow-hidden grid md:grid-cols-2">
+                        
+                        {/* Narrative */}
+                        <div className="p-10 flex flex-col justify-center order-2 md:order-1">
+                            <div className="flex items-center gap-2 mb-2 text-indigo-600 text-[10px] font-bold uppercase tracking-wide">
+                            <Icon name="mouse-pointer-2" size={14} /> Interaction Model
+                            </div>
+                            <h3 className="text-xl font-bold text-slate-900 mb-2">Context &gt; Consistency</h3>
+                            <p className="text-slate-500 text-sm leading-relaxed mb-4">
+                            Searching "Risk" shouldn't return a Wiki page when you need a Project.
+                            </p>
+                            <div className="flex items-center gap-2 text-sm font-bold text-slate-700">
+                                <Icon name="check" size={16} className="text-green-500"/> Scoped Search = Less Noise
+                            </div>
+                        </div>
 
-                      {/* Mock Table Row */}
-                      <div className="bg-white p-3 rounded-lg border border-slate-200 shadow-sm flex items-center gap-3">
-                         <div className="w-8 h-8 rounded bg-indigo-100 flex-shrink-0"></div>
-                         <div className="flex-1">
-                             <div className="h-2 w-24 bg-slate-800 rounded mb-1"></div>
-                             <div className="h-1.5 w-16 bg-slate-300 rounded"></div>
-                         </div>
-                         <div className="w-16 h-5 bg-green-100 rounded text-[8px] text-green-700 flex items-center justify-center font-bold">Active</div>
-                      </div>
-                  </div>
-               </div>
-               
-               {/* Narrative */}
-               <div className="p-10 flex flex-col justify-center">
-                 <div className="flex items-center gap-2 mb-2 text-indigo-600 text-[10px] font-bold uppercase tracking-wide">
-                    <Eye size={14} /> Visual Hierarchy
-                 </div>
-                 
-                 <div className="space-y-4">
-                    <div>
-                        <h4 className="text-sm font-bold text-slate-900 flex items-center gap-2"><LayoutTemplate size={14}/> The "F-Pattern" Layout</h4>
-                        <p className="text-slate-500 text-xs mt-1">
-                           Filters are placed Top-Left (start of scan). Content is below. This matches natural reading gravity.
-                        </p>
+                        {/* Visual */}
+                        <div className="bg-slate-50 border-l border-slate-100 relative flex items-center justify-center p-12 order-1 md:order-2 min-h-[300px]">
+                            <div className="flex flex-col gap-6 w-full max-w-xs">
+                                {/* Bad UI */}
+                                <div className="flex items-center gap-4 opacity-40 grayscale blur-[0.5px]">
+                                    <div className="w-full bg-white p-2 rounded border border-slate-300 flex justify-between shadow-sm">
+                                        <div className="text-[10px] text-slate-400">Search all...</div>
+                                    </div>
+                                    <div className="text-[10px] font-bold text-slate-400">NOISE</div>
+                                </div>
+
+                                <Icon name="arrow-right" className="text-slate-300 mx-auto rotate-90 md:rotate-0" />
+
+                                {/* Good UI */}
+                                <div className="w-full bg-white p-4 rounded-xl border border-indigo-100 shadow-xl relative overflow-hidden">
+                                    <div className="absolute top-0 left-0 w-1 h-full bg-indigo-500"></div>
+                                    <div className="flex items-center gap-2 mb-2 text-indigo-600 font-bold text-xs">
+                                        <Icon name="layout-grid" size={12}/> Projects
+                                    </div>
+                                    <div className="w-full bg-indigo-50 border border-indigo-200 rounded p-2 flex items-center text-xs text-indigo-700 font-medium">
+                                        <Icon name="search" size={12} className="mr-2"/> Find project...
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        </div>
+                    </section>
+
+                    {/* DECISION 3: HICK'S LAW */}
+                    <section id="filters" className="max-w-5xl mx-auto px-6 mb-32">
+                    <SectionHeader 
+                        step="03"
+                        title="The 'Cognitive Firewall'" 
+                        subtitle="Fighting analysis paralysis."
+                    />
+
+                    <div className="bg-white rounded-3xl shadow-xl border border-slate-200 overflow-hidden grid md:grid-cols-2">
+                        {/* Visual */}
+                        <div className="bg-slate-50 border-r border-slate-100 relative flex items-center justify-center p-12 min-h-[300px]">
+                            <div className="w-full max-w-xs relative">
+                                <div className="absolute inset-0 bg-white/60 backdrop-blur-[2px] z-10 flex items-center justify-center">
+                                    <div className="bg-white px-3 py-1.5 rounded-lg shadow-lg border border-indigo-100 text-[10px] font-bold text-indigo-600 uppercase tracking-wider">
+                                        Hidden Complexity
+                                    </div>
+                                </div>
+                                <div className="flex flex-wrap gap-2 justify-center opacity-40">
+                                    {[1,2,3,4,5,6,7,8,9,10,11,12].map(i => (
+                                        <div key={i} className="h-6 w-16 bg-slate-300 rounded"></div>
+                                    ))}
+                                </div>
+                            </div>
+                        </div>
+                        
+                        {/* Narrative */}
+                        <div className="p-10 flex flex-col justify-center">
+                            <div className="flex items-center gap-2 mb-2 text-indigo-600 text-[10px] font-bold uppercase tracking-wide">
+                                <Icon name="scale" size={14} /> Progressive Disclosure
+                            </div>
+                            <h3 className="text-xl font-bold text-slate-900 mb-2">The "Top 3" Rule</h3>
+                            <p className="text-slate-500 text-sm leading-relaxed mb-4">
+                            Show all 10 filters? User freezes.
+                            </p>
+                            <div className="text-sm text-slate-600">
+                                <strong>Solution:</strong> Expose only <em>Status, Priority, Owner</em>.
+                                <br/>
+                                Hide the rest in "Advanced Filter."
+                            </div>
+                        </div>
+                        </div>
+                    </section>
+
+                    {/* DECISION 4: LAYOUT & SCANABILITY */}
+                    <section id="layout" className="max-w-5xl mx-auto px-6 mb-32">
+                    <SectionHeader 
+                        step="04"
+                        title="Speed & Scanability" 
+                        subtitle="Engineering the layout for the 2-second scan."
+                    />
+
+                    <div className="bg-white rounded-3xl shadow-xl border border-slate-200 overflow-hidden grid md:grid-cols-2">
+                        {/* Visual */}
+                        <div className="bg-slate-50 border-r border-slate-100 relative flex items-center justify-center p-12 min-h-[300px]">
+                            <div className="flex flex-col gap-4 w-full max-w-xs relative">
+                                {/* F-Pattern Visualization overlay */}
+                                <div className="absolute inset-0 pointer-events-none opacity-20">
+                                    <div className="h-8 w-full bg-red-500 mb-2"></div>
+                                    <div className="h-4 w-2/3 bg-red-500 mb-8"></div>
+                                    <div className="h-4 w-1/2 bg-red-500"></div>
+                                </div>
+
+                                {/* Mock Table Row */}
+                                <div className="bg-white p-3 rounded-lg border border-slate-200 shadow-sm flex items-center gap-3">
+                                    <div className="w-8 h-8 rounded bg-indigo-100 flex-shrink-0"></div>
+                                    <div className="flex-1">
+                                        <div className="h-2 w-24 bg-slate-800 rounded mb-1"></div>
+                                        <div className="h-1.5 w-16 bg-slate-300 rounded"></div>
+                                    </div>
+                                    <div className="w-16 h-5 bg-green-100 rounded text-[8px] text-green-700 flex items-center justify-center font-bold">Active</div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        {/* Narrative */}
+                        <div className="p-10 flex flex-col justify-center">
+                            <div className="flex items-center gap-2 mb-2 text-indigo-600 text-[10px] font-bold uppercase tracking-wide">
+                                <Icon name="eye" size={14} /> Visual Hierarchy
+                            </div>
+                            
+                            <div className="space-y-4">
+                                <div>
+                                    <h4 className="text-sm font-bold text-slate-900 flex items-center gap-2"><Icon name="layout-template" size={14}/> The "F-Pattern" Layout</h4>
+                                    <p className="text-slate-500 text-xs mt-1">
+                                    Filters are placed Top-Left (start of scan). Content is below. This matches natural reading gravity.
+                                    </p>
+                                </div>
+                                
+                                <div>
+                                    <h4 className="text-sm font-bold text-slate-900 flex items-center gap-2"><Icon name="zap" size={14}/> Instant Recognition</h4>
+                                    <p className="text-slate-500 text-xs mt-1">
+                                    Used semantic colors for Status (Green=Active) so managers can assess health without reading text.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                        </div>
+                    </section>
+
+                    {/* DECISION 5: ERROR RECOVERY */}
+                    <section id="errors" className="max-w-5xl mx-auto px-6 mb-32">
+                    <SectionHeader 
+                        step="05"
+                        title="The 'Dead End' U-Turn" 
+                        subtitle="Turning frustration into action."
+                    />
+
+                    <div className="bg-white rounded-3xl shadow-xl border border-slate-200 overflow-hidden grid md:grid-cols-2">
+                        {/* Visual */}
+                        <div className="bg-slate-50 border-r border-slate-100 relative flex items-center justify-center p-12 min-h-[300px]">
+                            <div className="bg-white p-6 rounded-2xl shadow-sm border border-slate-200 text-center w-full max-w-xs">
+                                <div className="text-xs font-bold text-slate-900 mb-1">No matches found</div>
+                                <div className="text-[10px] text-slate-400 mb-3">We couldn't find "MobileUX"</div>
+                                <button className="w-full py-2 bg-indigo-600 text-white rounded-lg text-xs font-bold shadow-lg shadow-indigo-200 hover:bg-indigo-700 transition-colors">
+                                    Reset Filters
+                                </button>
+                            </div>
+                        </div>
+                        
+                        {/* Narrative */}
+                        <div className="p-10 flex flex-col justify-center">
+                            <div className="flex items-center gap-2 mb-2 text-indigo-600 text-[10px] font-bold uppercase tracking-wide">
+                                <Icon name="brain-circuit" size={14} /> Feedback Loops
+                            </div>
+                            <h3 className="text-xl font-bold text-slate-900 mb-2">Actionable Recovery</h3>
+                            <p className="text-slate-500 text-sm leading-relaxed mb-4">
+                            "0 Results" isn't a dead end. It's a prompt.
+                            </p>
+                            <p className="text-slate-600 text-sm font-medium">
+                                Solution: 1-click "Reset" button.
+                            </p>
+                        </div>
+                        </div>
+                    </section>
+
+                    {/* WHY IT WORKS SECTION */}
+                    <section id="why-it-works" className="max-w-5xl mx-auto px-6 mb-32">
+                    <div className="text-center mb-10">
+                        <h2 className="text-3xl font-extrabold text-slate-900">Why This Design Works</h2>
+                        <p className="text-slate-500 mt-2">Addressing key usability goals.</p>
                     </div>
                     
-                    <div>
-                        <h4 className="text-sm font-bold text-slate-900 flex items-center gap-2"><Zap size={14}/> Instant Recognition</h4>
-                        <p className="text-slate-500 text-xs mt-1">
-                           Used semantic colors for Status (Green=Active) so managers can assess health without reading text.
-                        </p>
+                    <div className="grid md:grid-cols-3 gap-6">
+                        {/* Ease of Finding */}
+                        <div className="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm hover:shadow-md transition-shadow group">
+                            <div className="w-10 h-10 bg-blue-50 text-blue-600 rounded-lg flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+                                <Icon name="scan-search" size={20} />
+                            </div>
+                            <h3 className="font-bold text-slate-900 mb-2 text-sm">Find & Scan</h3>
+                            <p className="text-xs text-slate-500 leading-relaxed">
+                                Information is structured in clear columns. The "Name" is bolded for anchoring, while secondary meta-data is lighter, creating visual hierarchy.
+                            </p>
+                        </div>
+
+                        {/* Placement Logic */}
+                        <div className="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm hover:shadow-md transition-shadow group">
+                            <div className="w-10 h-10 bg-purple-50 text-purple-600 rounded-lg flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+                                <Icon name="layout-template" size={20} />
+                            </div>
+                            <h3 className="font-bold text-slate-900 mb-2 text-sm">Logical Placement</h3>
+                            <p className="text-xs text-slate-500 leading-relaxed">
+                                Filters are placed Top-Left, following the F-Pattern. This ensures users define context *before* reading data, reducing errors.
+                            </p>
+                        </div>
+
+                        {/* Speed & Clarity */}
+                        <div className="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm hover:shadow-md transition-shadow group">
+                            <div className="w-10 h-10 bg-orange-50 text-orange-600 rounded-lg flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+                                <Icon name="timer" size={20} />
+                            </div>
+                            <h3 className="font-bold text-slate-900 mb-2 text-sm">Speed & Clarity</h3>
+                            <p className="text-xs text-slate-500 leading-relaxed">
+                                Semantic colors (Green=Completed) allow managers to assess project health in milliseconds. Predictable patterns = speed.
+                            </p>
+                        </div>
                     </div>
-                 </div>
-               </div>
-            </div>
-        </section>
+                    </section>
 
-        {/* DECISION 5: ERROR RECOVERY */}
-        <section id="errors" className="max-w-5xl mx-auto px-6 mb-32">
-          <SectionHeader 
-            step="05"
-            title="The 'Dead End' U-Turn" 
-            subtitle="Turning frustration into action."
-          />
+                    {/* FUTURE: AI SEARCH SECTION */}
+                    <section id="future" className="max-w-5xl mx-auto px-6 mb-32">
+                    <div className="bg-gradient-to-br from-indigo-900 to-slate-900 rounded-3xl p-10 text-white shadow-2xl relative overflow-hidden">
+                        {/* Decoration */}
+                        <div className="absolute top-0 right-0 w-96 h-96 bg-purple-500 rounded-full mix-blend-screen filter blur-3xl opacity-20 -translate-y-1/2 translate-x-1/3"></div>
 
-          <div className="bg-white rounded-3xl shadow-xl border border-slate-200 overflow-hidden grid md:grid-cols-2">
-               {/* Visual */}
-               <div className="bg-slate-50 border-r border-slate-100 relative flex items-center justify-center p-12 min-h-[300px]">
-                  <div className="bg-white p-6 rounded-2xl shadow-sm border border-slate-200 text-center w-full max-w-xs">
-                      <div className="text-xs font-bold text-slate-900 mb-1">No matches found</div>
-                      <div className="text-[10px] text-slate-400 mb-3">We couldn't find "MobileUX"</div>
-                      <button className="w-full py-2 bg-indigo-600 text-white rounded-lg text-xs font-bold shadow-lg shadow-indigo-200 hover:bg-indigo-700 transition-colors">
-                          Reset Filters
-                      </button>
-                  </div>
-               </div>
-               
-               {/* Narrative */}
-               <div className="p-10 flex flex-col justify-center">
-                 <div className="flex items-center gap-2 mb-2 text-indigo-600 text-[10px] font-bold uppercase tracking-wide">
-                    <BrainCircuit size={14} /> Feedback Loops
-                 </div>
-                 <h3 className="text-xl font-bold text-slate-900 mb-2">Actionable Recovery</h3>
-                 <p className="text-slate-500 text-sm leading-relaxed mb-4">
-                   "0 Results" isn't a dead end. It's a prompt.
-                 </p>
-                 <p className="text-slate-600 text-sm font-medium">
-                    Solution: 1-click "Reset" button.
-                 </p>
-               </div>
-            </div>
-        </section>
+                        <div className="relative z-10 grid md:grid-cols-2 gap-10 items-center">
+                            <div>
+                                <div className="inline-flex items-center gap-2 px-3 py-1 bg-indigo-500/20 rounded-full border border-indigo-500/30 text-[10px] font-bold uppercase tracking-widest text-indigo-300 mb-4">
+                                    <Icon name="sparkles" size={12} /> Future Improvement
+                                </div>
+                                <h2 className="text-3xl font-bold mb-4">Natural Language Search</h2>
+                                <p className="text-slate-300 text-sm leading-relaxed mb-6">
+                                    Filters are great, but typing is faster. In the future, we can implement an NLP-powered search bar that understands intent.
+                                </p>
+                                <div className="space-y-3">
+                                    <div className="flex items-start gap-3">
+                                        <Icon name="message-circle" size={16} className="text-indigo-400 mt-1" />
+                                        <div>
+                                            <div className="text-xs text-slate-400">User types:</div>
+                                            <div className="text-sm font-medium text-white">"Show me active high priority projects"</div>
+                                        </div>
+                                    </div>
+                                    <div className="w-px h-4 bg-slate-700 ml-2"></div>
+                                    <div className="flex items-start gap-3">
+                                        <Icon name="wand-2" size={16} className="text-pink-400 mt-1" />
+                                        <div>
+                                            <div className="text-xs text-slate-400">System applies:</div>
+                                            <div className="flex gap-2 mt-1">
+                                                <span className="px-2 py-0.5 bg-green-500/20 text-green-300 rounded text-[10px] border border-green-500/30">Status: Active</span>
+                                                <span className="px-2 py-0.5 bg-red-500/20 text-red-300 rounded text-[10px] border border-red-500/30">Priority: High</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
 
-         {/* WHY IT WORKS SECTION */}
-        <section id="why-it-works" className="max-w-5xl mx-auto px-6 mb-32">
-           <div className="text-center mb-10">
-               <h2 className="text-3xl font-extrabold text-slate-900">Why This Design Works</h2>
-               <p className="text-slate-500 mt-2">Addressing key usability goals.</p>
-           </div>
-           
-           <div className="grid md:grid-cols-3 gap-6">
-               {/* Ease of Finding */}
-               <div className="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm hover:shadow-md transition-shadow">
-                   <div className="w-10 h-10 bg-blue-50 text-blue-600 rounded-lg flex items-center justify-center mb-4">
-                       <ScanSearch size={20} />
-                   </div>
-                   <h3 className="font-bold text-slate-900 mb-2 text-sm">Find & Scan</h3>
-                   <p className="text-xs text-slate-500 leading-relaxed">
-                       Information is structured in clear columns. The "Name" is bolded for anchoring, while secondary meta-data (ID, date) is lighter, creating a clear visual hierarchy.
-                   </p>
-               </div>
+                            {/* Visual Mockup */}
+                            <div className="bg-slate-800/50 rounded-xl border border-slate-700 p-6 backdrop-blur-sm">
+                                <div className="w-full h-10 bg-slate-900 rounded-lg border border-slate-600 flex items-center px-3 gap-2 mb-4">
+                                    <Icon name="search" size={16} className="text-slate-400" />
+                                    <span className="text-slate-200 text-sm">active high priority projects|</span>
+                                </div>
+                                <div className="space-y-2 opacity-50">
+                                    <div className="h-8 w-full bg-slate-700 rounded"></div>
+                                    <div className="h-8 w-full bg-slate-700 rounded"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    </section>
 
-               {/* Placement Logic */}
-               <div className="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm hover:shadow-md transition-shadow">
-                   <div className="w-10 h-10 bg-purple-50 text-purple-600 rounded-lg flex items-center justify-center mb-4">
-                       <LayoutTemplate size={20} />
-                   </div>
-                   <h3 className="font-bold text-slate-900 mb-2 text-sm">Logical Placement</h3>
-                   <p className="text-xs text-slate-500 leading-relaxed">
-                       Filters are placed Top-Left, following the F-Pattern of reading. This ensures users define their context *before* they try to read the data, reducing errors.
-                   </p>
-               </div>
+                    {/* FINAL CLOSING */}
+                    <section className="max-w-4xl mx-auto px-6 text-center pb-20">
+                    <div className="mb-6">
+                        <Icon name="arrow-down" className="mx-auto text-slate-300 animate-bounce" size={24} />
+                    </div>
+                    <h2 className="text-3xl md:text-5xl font-extrabold text-slate-900 mb-4 leading-tight">
+                        Now that you know the process, <br/>
+                        <span className="text-indigo-600">let me walk you through the designs.</span>
+                    </h2>
+                    </section>
 
-               {/* Speed & Clarity */}
-               <div className="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm hover:shadow-md transition-shadow">
-                   <div className="w-10 h-10 bg-orange-50 text-orange-600 rounded-lg flex items-center justify-center mb-4">
-                       <Timer size={20} />
-                   </div>
-                   <h3 className="font-bold text-slate-900 mb-2 text-sm">Speed & Clarity</h3>
-                   <p className="text-xs text-slate-500 leading-relaxed">
-                       Semantic colors (Green = Completed) allow managers to assess project health in milliseconds without reading the text. Predictable patterns = speed.
-                   </p>
-               </div>
-           </div>
-        </section>
+                </main>
+                </div>
+            );
+        }
 
-        {/* FUTURE: AI SEARCH SECTION */}
-        <section id="future" className="max-w-5xl mx-auto px-6 mb-32">
-           <div className="bg-gradient-to-br from-indigo-900 to-slate-900 rounded-3xl p-10 text-white shadow-2xl relative overflow-hidden">
-               {/* Decoration */}
-               <div className="absolute top-0 right-0 w-96 h-96 bg-purple-500 rounded-full mix-blend-screen filter blur-3xl opacity-20 -translate-y-1/2 translate-x-1/3"></div>
-
-               <div className="relative z-10 grid md:grid-cols-2 gap-10 items-center">
-                   <div>
-                       <div className="inline-flex items-center gap-2 px-3 py-1 bg-indigo-500/20 rounded-full border border-indigo-500/30 text-[10px] font-bold uppercase tracking-widest text-indigo-300 mb-4">
-                           <Sparkles size={12} /> Future Improvement
-                       </div>
-                       <h2 className="text-3xl font-bold mb-4">Natural Language Search</h2>
-                       <p className="text-slate-300 text-sm leading-relaxed mb-6">
-                           Filters are great, but typing is faster. In the future, we can implement an NLP-powered search bar that understands intent.
-                       </p>
-                       <div className="space-y-3">
-                           <div className="flex items-start gap-3">
-                               <MessageCircle size={16} className="text-indigo-400 mt-1" />
-                               <div>
-                                   <div className="text-xs text-slate-400">User types:</div>
-                                   <div className="text-sm font-medium text-white">"Show me active high priority projects"</div>
-                               </div>
-                           </div>
-                           <div className="w-px h-4 bg-slate-700 ml-2"></div>
-                           <div className="flex items-start gap-3">
-                               <Wand2 size={16} className="text-pink-400 mt-1" />
-                               <div>
-                                   <div className="text-xs text-slate-400">System applies:</div>
-                                   <div className="flex gap-2 mt-1">
-                                       <span className="px-2 py-0.5 bg-green-500/20 text-green-300 rounded text-[10px] border border-green-500/30">Status: Active</span>
-                                       <span className="px-2 py-0.5 bg-red-500/20 text-red-300 rounded text-[10px] border border-red-500/30">Priority: High</span>
-                                   </div>
-                               </div>
-                           </div>
-                       </div>
-                   </div>
-
-                   {/* Visual Mockup */}
-                   <div className="bg-slate-800/50 rounded-xl border border-slate-700 p-6 backdrop-blur-sm">
-                       <div className="w-full h-10 bg-slate-900 rounded-lg border border-slate-600 flex items-center px-3 gap-2 mb-4">
-                           <Search size={16} className="text-slate-400" />
-                           <span className="text-slate-200 text-sm">active high priority projects|</span>
-                       </div>
-                       <div className="space-y-2 opacity-50">
-                           <div className="h-8 w-full bg-slate-700 rounded"></div>
-                           <div className="h-8 w-full bg-slate-700 rounded"></div>
-                       </div>
-                   </div>
-               </div>
-           </div>
-        </section>
-
-        {/* FINAL CLOSING */}
-        <section className="max-w-4xl mx-auto px-6 text-center pb-20">
-          <div className="mb-6">
-            <ArrowDown className="mx-auto text-slate-300 animate-bounce" size={24} />
-          </div>
-          <h2 className="text-3xl md:text-5xl font-extrabold text-slate-900 mb-4 leading-tight">
-            Now that you know the process, <br/>
-            <span className="text-indigo-600">let me walk you through the designs.</span>
-          </h2>
-        </section>
-
-      </main>
-    </div>
-  );
-}
+        // --- RENDER ---
+        const root = ReactDOM.createRoot(document.getElementById('root'));
+        root.render(<App />);
+    </script>
+</body>
+</html>
